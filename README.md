@@ -1,3 +1,77 @@
+# BidRadar
+
+BidRadar is a small React app (Create React App) that displays Upwork mobile development job listings. It includes a demo mode using mock data and an optional live mode that fetches jobs via a RapidAPI Upwork wrapper.
+
+## Features
+
+- Clean, dark-themed job list UI with search and filters (All / Fixed / Hourly)
+- Mock demo data for offline/local testing
+- Optional RapidAPI integration to fetch live Upwork jobs (toggle in code)
+- Auto-refresh (hourly) and manual refresh button
+
+## Quick links
+
+- Repository: https://github.com/aahanverma00710/bidradar
+
+## Prerequisites
+
+- Node.js 16+ (or the version used when the project was created)
+- npm (or yarn)
+
+## Setup & run (development)
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Start the dev server:
+
+```bash
+npm start
+```
+
+3. Open http://localhost:3000 in your browser.
+
+## Build (production)
+
+```bash
+npm run build
+```
+
+## Configuration — RapidAPI (optional)
+
+- The app ships in demo mode by default and uses the mock jobs defined in `src/App.js`.
+- To fetch live jobs from the RapidAPI Upwork wrapper, open `src/App.js` and:
+  - Replace the placeholder `RAPIDAPI_KEY` string with your RapidAPI key in the file header:
+
+```js
+const RAPIDAPI_KEY = "YOUR_REAL_RAPIDAPI_KEY"
+```
+
+  - Toggle `apiMode` default to `true` (or add a UI toggle if you prefer):
+
+```js
+const [apiMode, setApiMode] = useState(true);
+```
+
+- The fetch logic already sets the required headers for `X-RapidAPI-Key` and `X-RapidAPI-Host`. If the API changes, update `src/App.js` accordingly.
+
+## Notes
+
+- The app is intentionally minimal and uses inline styles for a compact demo. For production usage consider extracting styles, adding types, and improving error handling.
+
+## Contributing
+
+- Feel free to open issues or pull requests. If you want features (e.g., pagination, persistent seen state, or OAuth), open an issue describing the request.
+
+## License
+
+- MIT
+
+---
+Updated and pushed by project automation.
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
